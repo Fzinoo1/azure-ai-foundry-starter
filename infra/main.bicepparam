@@ -1,7 +1,7 @@
 using './main.bicep'
 
 // Change these three. aiFoundryName must be globally unique.
-param aiFoundryName = 'fred-foundry-dev'
+param aiFoundryName = 'fred-foundry-72261'
 param location = 'uksouth'
 param developerPrincipalId = ''   // az ad signed-in-user show --query id -o tsv
 
