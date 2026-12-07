@@ -1,0 +1,68 @@
+name: Infra
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", ".github/workflows/deploy.yml"]
+  pull_request:
+    paths: ["infra/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write      # OIDC token for azure/login; no stored credentials
+  contents: read
+  pull-requests: write # to comment the what-if on PRs
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bicep build (compiles and lints)
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  what-if:
+    if: github.event_name == 'pull_request'
+    needs: lint
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Preview changes
+        id: whatif
+        run: |
+          az deployment group what-if --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --template-file infra/main.bicep --parameters infra/main.bicepparam \
+            --no-pretty-print -o json > whatif.json
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          jq -r '.changes[] | "\(.changeType)\t\(.resourceId | split("/") | last)"' whatif.json >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = "### Bicep what-if\n```\n" + `${{ steps.whatif.outputs.summary }}` + "\n```";
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: lint
+    runs-on: ubuntu-latest
+    environment: dev   # add a required reviewer on this environment for an approval gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy
+        run: |
+          az deployment group create --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "gh-${{ github.run_number }}" \
+            --template-file infra/main.bicep --parameters infra/main.bicepparam \
+            --query "{state: properties.provisioningState, endpoint: properties.outputs.projectEndpoint.value}" -o table

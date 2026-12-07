@@ -1,0 +1,5 @@
+agent/.env
+.venv/
+__pycache__/
+*.pyc
+whatif.json
