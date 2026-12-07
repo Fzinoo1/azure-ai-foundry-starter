@@ -22,7 +22,8 @@ jobs:
         run: az bicep build --file infra/main.bicep --stdout > /dev/null
 
   what-if:
-    if: github.event_name == 'pull_request'
+    # Runs only once the repo variable AZURE_RESOURCE_GROUP is set (see scripts/setup-github-oidc.sh)
+    if: github.event_name == 'pull_request' && vars.AZURE_RESOURCE_GROUP != ''
     needs: lint
     runs-on: ubuntu-latest
     environment: dev
@@ -49,7 +50,7 @@ jobs:
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AZURE_RESOURCE_GROUP != ''
     needs: lint
     runs-on: ubuntu-latest
     environment: dev   # add a required reviewer on this environment for an approval gate
