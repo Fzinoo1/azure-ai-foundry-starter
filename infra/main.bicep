@@ -25,7 +25,7 @@ param aiProjectName string = '${aiFoundryName}-proj'
   'eastus2'
   'westus3'
 ])
-param location string = resourceGroup().location
+param location string = 'uksouth'
 
 @description('Model to deploy. Check availability for the region in the Foundry model catalogue.')
 param modelName string = 'gpt-4.1-mini'
