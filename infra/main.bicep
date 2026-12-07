@@ -95,6 +95,11 @@ resource aiProject 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = 
 resource modelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   parent: aiFoundry
   name: modelName
+  // The service rejects concurrent operations on one account (RequestConflict), so the
+  // deployment must wait for the project rather than run in parallel with it.
+  dependsOn: [
+    aiProject
+  ]
   sku: {
     name: 'GlobalStandard'
     capacity: modelCapacity
