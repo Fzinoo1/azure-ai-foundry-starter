@@ -110,3 +110,4 @@ Keep the three screenshots in the repo under `docs/` and link them from the READ
 | `RoleAssignmentExists` on redeploy | Harmless; the assignment is already there |
 | `az bicep build` says a property is unknown | API versions move; bump `@2025-06-01` to the latest shown at learn.microsoft.com/azure/templates/microsoft.cognitiveservices/accounts |
 | Agent script: `PermissionDenied` on vector store | You need Azure AI User on the project; see step 4 |
+| Actions login fails with `AADSTS700213: No matching federated identity record` | The subject GitHub presented is in the error message. Add a credential with exactly that subject: `az ad app federated-credential create --id <client-id> --parameters '{"name":"github-env-dev","issuer":"https://token.actions.githubusercontent.com","subject":"<subject from error>","audiences":["api://AzureADTokenExchange"]}'` then re-run the job |
