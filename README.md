@@ -30,6 +30,20 @@ the project endpoint the deployment wrote out.
 The third question (capital gains tax on a buy-to-let) is outside the uploaded files, and the
 agent says so instead of answering from general knowledge.
 
+Then the same template through the pipeline. A push to `main` ran `az bicep build`, paused
+the deploy job on the `dev` environment until a reviewer approved it, logged in to Azure
+with an OIDC token (no client secret exists anywhere) and re-applied the Bicep:
+
+![Deploy job paused on the dev environment, waiting for a reviewer](docs/pipeline-approval-gate.png)
+
+![Pipeline run: lint, approval, OIDC login, deploy](docs/pipeline-success.png)
+
+The first pipeline attempt failed at login with `AADSTS700213`: a job that runs under a
+GitHub environment presents the subject `repo:OWNER/REPO:environment:dev`, which is not the
+`ref:refs/heads/main` subject the setup script had registered. One extra federated
+credential fixed it, and the script now creates it. Both the failure and the fix are in the
+run history and the commit log.
+
 One thing the first deploy taught: the project and the model deployment are both children of
 the Foundry resource, and the service rejects concurrent operations on it (`RequestConflict`).
 The template now has an explicit `dependsOn` so the deployment waits for the project. That is
