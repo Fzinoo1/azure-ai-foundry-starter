@@ -15,6 +15,26 @@ infra/main.bicep ──▶ Foundry resource (CognitiveServices, kind AIServices)
 agent/              azure-ai-projects: vector store ◀ assets/*.md, PromptAgent + FileSearchTool
 ```
 
+## Deployed and run, 7 December 2026
+
+`scripts/deploy.sh rg-foundry-starter uksouth` on a fresh subscription: Foundry resource,
+project and gpt-4.1-mini deployment in UK South, then `agent/file_search_agent.py` against
+the project endpoint the deployment wrote out.
+
+![Foundry project with one model deployment](docs/foundry-project.png)
+
+![Resource group contents in the Azure portal](docs/azure-resources.png)
+
+![Agent run: two grounded answers and one abstention](docs/agent-run.png)
+
+The third question (capital gains tax on a buy-to-let) is outside the uploaded files, and the
+agent says so instead of answering from general knowledge.
+
+One thing the first deploy taught: the project and the model deployment are both children of
+the Foundry resource, and the service rejects concurrent operations on it (`RequestConflict`).
+The template now has an explicit `dependsOn` so the deployment waits for the project. That is
+in the commit history.
+
 ## What is in here
 
 | Path | What it does |
