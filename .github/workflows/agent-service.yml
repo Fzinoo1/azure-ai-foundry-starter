@@ -1,0 +1,143 @@
+name: Agent service
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths: ["agent-service/**", "infra/agent-service.bicep", ".github/workflows/agent-service.yml"]
+  push:
+    branches: [main]
+    paths: ["agent-service/**", "infra/agent-service.bicep", ".github/workflows/agent-service.yml"]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Build and push the image, then deploy (deploy waits for the dev approval)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/fzinoo1/foundry-agent-service
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent-service/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check . && ruff format --check .
+      - name: Tests (offline, stub clients, no Azure)
+        run: pytest -q
+      - name: Offline evaluation (plumbing check, not model quality)
+        run: python -m eval.run_eval --mode offline --no-save
+      - name: Bicep build
+        working-directory: .
+        run: az bicep build --file infra/agent-service.bicep --stdout > /dev/null
+
+  build-push:
+    needs: test
+    # main, a manual run, or a pull request labelled "deploy" (so a branch can be deployed before merge)
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.deploy) ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'deploy'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ env.IMAGE }}:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: agent-service
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          build-args: APP_VERSION=${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=Request-triage agent service (synthetic data)
+
+  deploy:
+    needs: build-push
+    if: vars.AZURE_RESOURCE_GROUP != ''
+    runs-on: ubuntu-latest
+    environment: dev # required reviewer: the deploy waits for approval
+    permissions:
+      id-token: write # OIDC token for azure/login; no stored credentials
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the image can be pulled without credentials
+        run: |
+          repo="${IMAGE#ghcr.io/}"
+          token=$(curl -fsS "https://ghcr.io/token?scope=repository:${repo}:pull" | jq -r .token)
+          status=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${token}" \
+            -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
+            "https://ghcr.io/v2/${repo}/manifests/${{ github.sha }}")
+          if [ "$status" != "200" ]; then
+            echo "::error::Anonymous pull of ${{ needs.build-push.outputs.image }} returned HTTP $status. Set the GHCR package visibility to Public."
+            exit 1
+          fi
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Read the existing Foundry deployment outputs
+        id: foundry
+        run: |
+          outputs=$(az deployment group list -g "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --query "sort_by([?properties.provisioningState=='Succeeded' && properties.outputs.projectEndpoint != null], &properties.timestamp)[-1].properties.outputs" -o json)
+          endpoint=$(jq -r .projectEndpoint.value <<<"$outputs")
+          model=$(jq -r .modelDeploymentName.value <<<"$outputs")
+          project_id=$(jq -r .projectResourceId.value <<<"$outputs")
+          if [ -z "$endpoint" ] || [ "$endpoint" = "null" ]; then echo "::error::No successful main.bicep deployment found"; exit 1; fi
+          {
+            echo "endpoint=$endpoint"
+            echo "model=$model"
+            echo "foundry=$(cut -d/ -f9 <<<"$project_id")"
+            echo "project=$(cut -d/ -f11 <<<"$project_id")"
+          } >> "$GITHUB_OUTPUT"
+          echo "Foundry $(cut -d/ -f9 <<<"$project_id"), model $model, endpoint $endpoint"
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(az deployment group create -g "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "agent-svc-${{ github.run_number }}" \
+            --template-file infra/agent-service.bicep \
+            --parameters foundryName="${{ steps.foundry.outputs.foundry }}" \
+                         projectName="${{ steps.foundry.outputs.project }}" \
+                         projectEndpoint="${{ steps.foundry.outputs.endpoint }}" \
+                         modelDeploymentName="${{ steps.foundry.outputs.model }}" \
+                         image="${{ needs.build-push.outputs.image }}" \
+                         appVersion="${{ github.sha }}" \
+            --query properties.outputs.appUrl.value -o tsv)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### Agent service: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Health check (allows for a cold start from zero replicas)
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "${{ steps.deploy.outputs.url }}/healthz"; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::/healthz did not answer"; exit 1

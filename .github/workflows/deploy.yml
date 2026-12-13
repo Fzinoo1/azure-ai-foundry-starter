@@ -3,9 +3,9 @@ name: Infra
 on:
   push:
     branches: [main]
-    paths: ["infra/**", ".github/workflows/deploy.yml"]
+    paths: ["infra/main.bicep", "infra/main.bicepparam", ".github/workflows/deploy.yml"]
   pull_request:
-    paths: ["infra/**", ".github/workflows/deploy.yml"]
+    paths: ["infra/main.bicep", "infra/main.bicepparam", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
