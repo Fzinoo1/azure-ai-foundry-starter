@@ -1,0 +1,134 @@
+{
+  "url": "https://agentsvc-app.purplemeadow-94dfeb42.uksouth.azurecontainerapps.io",
+  "run_at": "2026-12-13T07:16:36Z",
+  "results": [
+    {
+      "request": {
+        "text": "My laptop won't turn on at all.",
+        "asset_tag": "LT-0042"
+      },
+      "status": 200,
+      "round_trip_ms": 7034.6,
+      "response": {
+        "session_id": "9e8f7c8800f94cc29e2e1108b7bb7a19",
+        "decision": {
+          "category": "hardware",
+          "priority": "P2",
+          "action": "Repair the laptop under warranty since its warranty is valid until 2027-03-31, following the hardware fault policy.",
+          "reasons": [
+            "The issue is a hardware fault on a laptop as per the policy POL-HW-01.",
+            "The asset LT-0042 is a laptop with high criticality, which raises priority to P2.",
+            "The laptop is still under warranty until 2027-03-31, so repair under warranty is required.",
+            "The owner team is Finance, indicating business importance.",
+            "The policy action is to repair under warranty in this warranty period."
+          ],
+          "sources_used": [
+            "POL-HW-01",
+            "LT-0042"
+          ]
+        },
+        "review": {
+          "verdict": "pass",
+          "issues": [],
+          "revisions": 0,
+          "status": "passed"
+        },
+        "retrieved_sources": [
+          "POL-HW-01",
+          "LT-0042"
+        ],
+        "usage": {
+          "input_tokens": 1993,
+          "output_tokens": 211,
+          "total_tokens": 2204,
+          "agent_runs": 2
+        },
+        "latency_ms": 6935.6,
+        "model": "gpt-4.1-mini"
+      }
+    },
+    {
+      "request": {
+        "text": "I clicked a link in an email asking me to confirm my payroll details and typed in my password."
+      },
+      "status": 200,
+      "round_trip_ms": 3700.2,
+      "response": {
+        "session_id": "05ff2370adf2416792249d847891161e",
+        "decision": {
+          "category": "security",
+          "priority": "P1",
+          "action": "Disconnect the device from the network, revoke the user's active sessions and escalate to the security on-call engineer.",
+          "reasons": [
+            "The request describes a suspected phishing email click with credential compromise.",
+            "Policy POL-SEC-01 mandates P1 priority for any suspected phishing or account compromise.",
+            "Immediate network disconnection and session revocation are required to prevent further damage.",
+            "Escalation to security on-call engineer is necessary for incident handling."
+          ],
+          "sources_used": [
+            "POL-SEC-01"
+          ]
+        },
+        "review": {
+          "verdict": "pass",
+          "issues": [],
+          "revisions": 0,
+          "status": "passed"
+        },
+        "retrieved_sources": [
+          "POL-ACC-02",
+          "POL-SEC-01",
+          "POL-SW-02"
+        ],
+        "usage": {
+          "input_tokens": 2043,
+          "output_tokens": 143,
+          "total_tokens": 2186,
+          "agent_runs": 2
+        },
+        "latency_ms": 3668.7,
+        "model": "gpt-4.1-mini"
+      }
+    },
+    {
+      "request": {
+        "text": "Water is dripping from the ceiling onto the power sockets next to the kitchen."
+      },
+      "status": 200,
+      "round_trip_ms": 3601.5,
+      "response": {
+        "session_id": "4718fc9088054a029db1c9ff55cbd1be",
+        "decision": {
+          "category": "facilities",
+          "priority": "P1",
+          "action": "Make the area safe, keep people away and call the facilities emergency line immediately.",
+          "reasons": [
+            "Water dripping on power sockets is a health and safety hazard due to risk of electric shock or fire.",
+            "Policy POL-FAC-02 specifies that anything posing an injury risk like water near electrics is P1 priority.",
+            "The policy mandates making the area safe and calling facilities emergency line before anything else."
+          ],
+          "sources_used": [
+            "POL-FAC-02"
+          ]
+        },
+        "review": {
+          "verdict": "pass",
+          "issues": [],
+          "revisions": 0,
+          "status": "passed"
+        },
+        "retrieved_sources": [
+          "POL-FAC-02"
+        ],
+        "usage": {
+          "input_tokens": 1732,
+          "output_tokens": 138,
+          "total_tokens": 1870,
+          "agent_runs": 2
+        },
+        "latency_ms": 3575.6,
+        "model": "gpt-4.1-mini"
+      }
+    }
+  ]
+}

@@ -209,7 +209,9 @@ az containerapp ingress disable -g rg-foundry-starter -n agentsvc-app
 ### Evaluation
 
 `python -m eval.run_eval --mode live --url <app url>` sends the 20 cases in
-`agent-service/eval/cases.jsonl`, 6.5 seconds apart to stay under the rate limit. It reports:
+`agent-service/eval/cases.jsonl`, 6.5 seconds apart by default to stay under the service's rate
+limit. Use `--interval 15` to also stay under the model deployment's 10k tokens-a-minute cap
+(see the results below). It reports:
 
 - **task success:** category and priority both match the label;
 - **grounding:** the share of `sources_used` that the tools actually returned in that request;
@@ -220,9 +222,45 @@ az containerapp ingress disable -g rg-foundry-starter -n agentsvc-app
 The script stops before a case would take the estimated spend over `--budget-usd`.
 Results are saved in `agent-service/eval/results/`.
 
-**Live results: not yet run live.**
+**Live results, 13 December 2026** (deployed service, `gpt-4.1-mini`, 10k tokens a minute).
+These are two runs of the same 20 cases. The raw files are in `agent-service/eval/results/`.
 
-Offline baseline (stub clients, `eval/results/offline-*.json`): 13 of 20 cases correct, mean
+| | Run 1 (`live-20261213T072212Z.json`) | Run 2 (`live-20261213T072859Z.json`) |
+|---|---|---|
+| Requests spaced | 6.5 s | 15 s |
+| Task success (category and priority) | 20 / 20 | 19 / 20 |
+| Category correct | 20 / 20 | 20 / 20 |
+| Priority correct | 20 / 20 | 19 / 20 |
+| Mean grounding (cited sources that were retrieved) | 1.00 | 0.95 |
+| Sent back by the reviewer | 0 | 1 (rejected again after revision) |
+| Server latency p50 / p95 | 11.3 s / 11.6 s | 4.1 s / 6.3 s |
+| Round trip p50 / p95 | 11.4 s / 11.6 s | 4.2 s / 6.3 s |
+| Tokens (input / output) | 37,133 / 3,218 | 39,574 / 3,670 |
+| Mean tokens per case | 2,018 | 2,162 |
+| Estimated cost, whole run (assumed price) | US$0.020 | US$0.022 |
+
+What the two runs show:
+
+- **Throttling sets the latency in run 1.** In that run, 33 of 102 calls to the model returned
+  HTTP 429 because they went over the deployment's 10k tokens-per-minute cap. The client then
+  retried after a backoff. Spacing requests 15 seconds apart in run 2 cut this to 8 of 80 calls
+  and brought p50 down to 4.1 seconds. Each request makes about three model calls: the triage
+  agent twice (tool call, then answer) and the reviewer once. The counts come from the
+  `AppDependencies` table in the workspace.
+- **The miss in run 2 is a retrieval miss.** In case c16 ("the entire floor is down"), the
+  model's search words matched POL-SW-02 and POL-NET-01 but not the site-outage policy
+  POL-NET-02. With no suitable policy retrieved, the model cited none and chose P2. The reviewer
+  sent the decision back, and rejected it again after the revision, so the API returned
+  `rejected_after_revision`. The reviewer stopped an ungrounded decision, but the keyword
+  lookup is the weak point.
+- 20 cases written by the same person who wrote the policies are a small, friendly test set.
+  These numbers show that the pipeline works end to end. They do not measure triage quality
+  in general.
+
+Three smoke calls before the eval (`smoke-20261213T071621Z.json`) were all correct and
+grounded, and passed review first time. They took 3.6 to 7.0 seconds and used 6,260 tokens.
+
+Offline baseline (stub clients, `offline-20261213T065045Z.json`): 13 of 20 cases correct, mean
 grounding 0.95, no tokens. The stub matches on keywords and applies only one priority rule
 (asset criticality for hardware). These numbers show that the pipeline and the scoring work.
 They say nothing about the model.
@@ -234,7 +272,7 @@ They say nothing about the model.
 - Sessions are held in memory. They are lost when the app scales to zero or restarts, and
   expire after 30 minutes.
 - No real ticketing system, asset database or identity data; the tools read two JSON files.
-- The policy lookup is a keyword search, not semantic search.
+- The policy lookup is a keyword search, not semantic search. It caused the one miss in the live eval.
 - The reviewer checks consistency with the policy text. It does not replace a human decision,
   and 20 cases are too few to show how reliable the triage is.
 - One region and at most one replica; no private networking.
