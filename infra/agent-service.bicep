@@ -113,7 +113,7 @@ resource foundryRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 
 // Monitoring Metrics Publisher on this Application Insights resource only.
-var metricsPublisherRoleId = '3913510d-42f4-4b42-8a96-5d66d4c0fa0b'
+var metricsPublisherRoleId = '3913510d-42f4-4e42-8a64-420c390055eb'
 
 resource telemetryRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: guid(appInsights.id, identity.id, metricsPublisherRoleId)
