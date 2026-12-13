@@ -157,6 +157,60 @@ client ──HTTPS──▶ Container App agentsvc-app (FastAPI, 0 to 1 replica,
 Pinned versions: `agent-framework-core==1.27.0` and `agent-framework-foundry==2.0.0`
 (`FoundryChatClient`), on Python 3.12. The full list is in `agent-service/requirements.txt`.
 
+### Running service
+
+The deployed Container App in the Azure portal (subscription ID hidden). It runs on the
+Consumption profile, which Azure now places in a workload-profiles environment. There is no
+dedicated profile, so billing is per use.
+
+![agentsvc-app overview in the Azure portal](docs/agent-service-container-app.png)
+
+A real response from the live `/triage` endpoint, captured on 13 December 2026 at 13:49 UTC.
+The request was `{"text": "My laptop won't turn on at all.", "asset_tag": "LT-0042"}`.
+The raw response is saved in `docs/agent-service-live-response.json`; it is shown formatted
+here. The server took 5.7 seconds (`latency_ms`). The client waited 57 seconds in total,
+because the app had scaled to zero and needed a cold start first.
+
+```json
+{
+  "session_id": "187aeb90f00c429aa1da979a83a3e051",
+  "decision": {
+    "category": "hardware",
+    "priority": "P2",
+    "action": "Repair the laptop under warranty since it is still covered by warranty.",
+    "reasons": [
+      "The issue is a hardware fault as the laptop won't turn on, matching the hardware fault policy.",
+      "The asset LT-0042 is a laptop, so the hardware fault policy applies.",
+      "The laptop's criticality is high, which raises the priority from P3 to P2.",
+      "The laptop is still under warranty until 2027-03-31, so it should be repaired under warranty.",
+      "The laptop is owned by the Finance team and located in London, ensuring proper handling during repair."
+    ],
+    "sources_used": [
+      "POL-HW-01",
+      "LT-0042"
+    ]
+  },
+  "review": {
+    "verdict": "pass",
+    "issues": [],
+    "revisions": 0,
+    "status": "passed"
+  },
+  "retrieved_sources": [
+    "LT-0042",
+    "POL-HW-01"
+  ],
+  "usage": {
+    "input_tokens": 1993,
+    "output_tokens": 211,
+    "total_tokens": 2204,
+    "agent_runs": 2
+  },
+  "latency_ms": 5670.2,
+  "model": "gpt-4.1-mini"
+}
+```
+
 ### API
 
 | Method and path | Body | Returns |

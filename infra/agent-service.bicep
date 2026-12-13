@@ -126,7 +126,8 @@ resource telemetryRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 
 // ---------------------------------------------------------------------------
-// Container Apps environment (consumption). Logs go to the workspace through a diagnostic
+// Container Apps environment. Azure creates it with workload profiles; only the Consumption
+// profile exists, so billing is per use with no dedicated-plan charge. Logs go to the workspace through a diagnostic
 // setting, so no workspace key is handed to the environment.
 // ---------------------------------------------------------------------------
 resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
