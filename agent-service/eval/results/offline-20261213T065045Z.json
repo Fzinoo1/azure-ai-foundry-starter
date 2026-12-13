@@ -1,0 +1,625 @@
+{
+  "mode": "offline",
+  "url": null,
+  "run_at": "2026-12-13T06:50:45+00:00",
+  "price_per_million_tokens_usd_assumed": {
+    "input": 0.4,
+    "output": 1.6
+  },
+  "note": "Offline mode uses rule-based stub clients and reports no tokens; it tests plumbing, not a model.",
+  "stopped_early": null,
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "task_success": 0.65,
+    "category_accuracy": 0.85,
+    "priority_accuracy": 0.65,
+    "grounding_mean": 0.95,
+    "fully_grounded_cases": 19,
+    "sent_back_by_reviewer": 2,
+    "round_trip_ms_p50": 5.4,
+    "round_trip_ms_p95": 8.5,
+    "server_latency_ms_p50": 3.2,
+    "server_latency_ms_p95": 6.2,
+    "input_tokens_total": 0,
+    "output_tokens_total": 0,
+    "tokens_per_case_mean": 0.0,
+    "cost_usd_total_estimate": 0.0,
+    "cost_usd_per_case_estimate": 0.0
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "round_trip_ms": 30.6,
+      "error": null,
+      "expected": [
+        "access",
+        "P2"
+      ],
+      "got": [
+        "access",
+        "P2"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-ACC-02"
+      ],
+      "retrieved_sources": [
+        "POL-ACC-02"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 12.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c02",
+      "round_trip_ms": 5.9,
+      "error": null,
+      "expected": [
+        "access",
+        "P3"
+      ],
+      "got": [
+        "access",
+        "P3"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-ACC-01"
+      ],
+      "retrieved_sources": [
+        "POL-ACC-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c03",
+      "round_trip_ms": 8.0,
+      "error": null,
+      "expected": [
+        "access",
+        "P2"
+      ],
+      "got": [
+        "software",
+        "P3"
+      ],
+      "category_ok": false,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [],
+      "retrieved_sources": [],
+      "grounding": 0.0,
+      "ungrounded": [],
+      "review_status": "rejected_after_revision",
+      "server_latency_ms": 5.7,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c04",
+      "round_trip_ms": 6.5,
+      "error": null,
+      "expected": [
+        "security",
+        "P1"
+      ],
+      "got": [
+        "security",
+        "P1"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-SEC-01",
+        "LT-0117"
+      ],
+      "retrieved_sources": [
+        "POL-SEC-01",
+        "POL-ACC-02",
+        "POL-SW-02",
+        "LT-0117"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.8,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c05",
+      "round_trip_ms": 5.4,
+      "error": null,
+      "expected": [
+        "security",
+        "P3"
+      ],
+      "got": [
+        "security",
+        "P1"
+      ],
+      "category_ok": true,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [
+        "POL-SEC-01"
+      ],
+      "retrieved_sources": [
+        "POL-SEC-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c06",
+      "round_trip_ms": 8.5,
+      "error": null,
+      "expected": [
+        "security",
+        "P1"
+      ],
+      "got": [
+        "software",
+        "P3"
+      ],
+      "category_ok": false,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [
+        "LT-0230"
+      ],
+      "retrieved_sources": [
+        "LT-0230"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "rejected_after_revision",
+      "server_latency_ms": 6.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c07",
+      "round_trip_ms": 5.5,
+      "error": null,
+      "expected": [
+        "hardware",
+        "P3"
+      ],
+      "got": [
+        "hardware",
+        "P3"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-HW-01",
+        "LT-0117"
+      ],
+      "retrieved_sources": [
+        "POL-HW-01",
+        "LT-0117"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c08",
+      "round_trip_ms": 5.5,
+      "error": null,
+      "expected": [
+        "hardware",
+        "P2"
+      ],
+      "got": [
+        "hardware",
+        "P2"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-HW-01",
+        "LT-0042"
+      ],
+      "retrieved_sources": [
+        "POL-HW-01",
+        "LT-0042"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c09",
+      "round_trip_ms": 5.4,
+      "error": null,
+      "expected": [
+        "hardware",
+        "P4"
+      ],
+      "got": [
+        "hardware",
+        "P3"
+      ],
+      "category_ok": true,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [
+        "POL-HW-01",
+        "PRN-0101"
+      ],
+      "retrieved_sources": [
+        "POL-HW-01",
+        "PRN-0101"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c10",
+      "round_trip_ms": 5.3,
+      "error": null,
+      "expected": [
+        "hardware",
+        "P2"
+      ],
+      "got": [
+        "hardware",
+        "P2"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-HW-01",
+        "MON-0451"
+      ],
+      "retrieved_sources": [
+        "POL-HW-01",
+        "MON-0451"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c11",
+      "round_trip_ms": 5.2,
+      "error": null,
+      "expected": [
+        "software",
+        "P4"
+      ],
+      "got": [
+        "software",
+        "P4"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-SW-01"
+      ],
+      "retrieved_sources": [
+        "POL-SW-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c12",
+      "round_trip_ms": 5.6,
+      "error": null,
+      "expected": [
+        "software",
+        "P2"
+      ],
+      "got": [
+        "software",
+        "P2"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-SW-02"
+      ],
+      "retrieved_sources": [
+        "POL-SW-02"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c13",
+      "round_trip_ms": 5.4,
+      "error": null,
+      "expected": [
+        "software",
+        "P1"
+      ],
+      "got": [
+        "software",
+        "P2"
+      ],
+      "category_ok": true,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [
+        "POL-SW-02"
+      ],
+      "retrieved_sources": [
+        "POL-SW-02"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c14",
+      "round_trip_ms": 5.3,
+      "error": null,
+      "expected": [
+        "software",
+        "P1"
+      ],
+      "got": [
+        "software",
+        "P4"
+      ],
+      "category_ok": true,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [
+        "POL-SW-01"
+      ],
+      "retrieved_sources": [
+        "POL-SW-01",
+        "POL-SW-02",
+        "POL-NET-02"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c15",
+      "round_trip_ms": 5.3,
+      "error": null,
+      "expected": [
+        "network",
+        "P3"
+      ],
+      "got": [
+        "network",
+        "P3"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-NET-01"
+      ],
+      "retrieved_sources": [
+        "POL-NET-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c16",
+      "round_trip_ms": 5.3,
+      "error": null,
+      "expected": [
+        "network",
+        "P1"
+      ],
+      "got": [
+        "software",
+        "P2"
+      ],
+      "category_ok": false,
+      "priority_ok": false,
+      "success": false,
+      "sources_used": [
+        "POL-SW-02"
+      ],
+      "retrieved_sources": [
+        "POL-SW-02",
+        "POL-NET-01",
+        "POL-NET-02"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c17",
+      "round_trip_ms": 5.2,
+      "error": null,
+      "expected": [
+        "network",
+        "P3"
+      ],
+      "got": [
+        "network",
+        "P3"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-NET-01"
+      ],
+      "retrieved_sources": [
+        "POL-NET-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c18",
+      "round_trip_ms": 5.1,
+      "error": null,
+      "expected": [
+        "facilities",
+        "P1"
+      ],
+      "got": [
+        "facilities",
+        "P1"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-FAC-02"
+      ],
+      "retrieved_sources": [
+        "POL-FAC-02"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c19",
+      "round_trip_ms": 5.2,
+      "error": null,
+      "expected": [
+        "facilities",
+        "P4"
+      ],
+      "got": [
+        "facilities",
+        "P4"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-FAC-01"
+      ],
+      "retrieved_sources": [
+        "POL-FAC-01",
+        "POL-HW-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c20",
+      "round_trip_ms": 6.1,
+      "error": null,
+      "expected": [
+        "facilities",
+        "P4"
+      ],
+      "got": [
+        "facilities",
+        "P4"
+      ],
+      "category_ok": true,
+      "priority_ok": true,
+      "success": true,
+      "sources_used": [
+        "POL-FAC-01"
+      ],
+      "retrieved_sources": [
+        "POL-FAC-01"
+      ],
+      "grounding": 1.0,
+      "ungrounded": [],
+      "review_status": "passed",
+      "server_latency_ms": 3.6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  ]
+}
