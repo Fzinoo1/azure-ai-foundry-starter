@@ -1,0 +1,20 @@
+{
+  "_note": "Synthetic asset register for a fictional organisation.",
+  "assets": [
+    {"tag": "LT-0042", "type": "laptop", "model": "14in business laptop", "owner_team": "Finance", "criticality": "high", "warranty_until": "2027-03-31", "location": "London"},
+    {"tag": "LT-0117", "type": "laptop", "model": "14in business laptop", "owner_team": "Marketing", "criticality": "low", "warranty_until": "2025-06-30", "location": "Leeds"},
+    {"tag": "LT-0230", "type": "laptop", "model": "16in workstation laptop", "owner_team": "Engineering", "criticality": "medium", "warranty_until": "2028-01-15", "location": "London"},
+    {"tag": "LT-0301", "type": "laptop", "model": "13in ultrabook", "owner_team": "Executive office", "criticality": "high", "warranty_until": "2026-02-28", "location": "London"},
+    {"tag": "DT-0015", "type": "desktop", "model": "small form factor PC", "owner_team": "Reception", "criticality": "low", "warranty_until": "2027-09-30", "location": "Leeds"},
+    {"tag": "DT-0088", "type": "desktop", "model": "trading desk PC", "owner_team": "Treasury", "criticality": "high", "warranty_until": "2027-11-30", "location": "London"},
+    {"tag": "PRN-0101", "type": "printer", "model": "A3 multifunction printer", "owner_team": "Operations", "criticality": "medium", "warranty_until": "2026-08-31", "location": "Leeds"},
+    {"tag": "PRN-0102", "type": "printer", "model": "A4 desktop printer", "owner_team": "HR", "criticality": "low", "warranty_until": "2025-01-31", "location": "London"},
+    {"tag": "PH-0310", "type": "phone", "model": "company smartphone", "owner_team": "Sales", "criticality": "medium", "warranty_until": "2027-05-31", "location": "Manchester"},
+    {"tag": "PH-0311", "type": "phone", "model": "company smartphone", "owner_team": "Executive office", "criticality": "high", "warranty_until": "2027-05-31", "location": "London"},
+    {"tag": "NET-0003", "type": "network switch", "model": "48-port core switch", "owner_team": "IT infrastructure", "criticality": "high", "warranty_until": "2028-06-30", "location": "Leeds"},
+    {"tag": "NET-0007", "type": "wireless access point", "model": "ceiling access point", "owner_team": "IT infrastructure", "criticality": "medium", "warranty_until": "2027-02-28", "location": "London"},
+    {"tag": "SRV-0007", "type": "server", "model": "payroll application server", "owner_team": "Finance", "criticality": "high", "warranty_until": "2027-12-31", "location": "Azure UK South"},
+    {"tag": "MON-0450", "type": "monitor", "model": "27in monitor", "owner_team": "Engineering", "criticality": "low", "warranty_until": "2028-03-31", "location": "London"},
+    {"tag": "MON-0451", "type": "monitor", "model": "27in monitor", "owner_team": "Treasury", "criticality": "high", "warranty_until": "2028-03-31", "location": "London"}
+  ]
+}

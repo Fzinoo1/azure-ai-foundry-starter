@@ -1,0 +1,20 @@
+{"id": "c01", "text": "I can't log in. My account says it is locked after I mistyped my password a few times.", "expected_category": "access", "expected_priority": "P2"}
+{"id": "c02", "text": "Please give me access to the Finance shared drive. My manager has agreed.", "expected_category": "access", "expected_priority": "P3"}
+{"id": "c03", "text": "It is my first day and I can't get into any of the systems I need to start work.", "expected_category": "access", "expected_priority": "P2"}
+{"id": "c04", "text": "I clicked a link in an email asking me to confirm my payroll details and typed in my password.", "asset_tag": "LT-0117", "expected_category": "security", "expected_priority": "P1"}
+{"id": "c05", "text": "We got a suspicious email pretending to be from the CEO. Nobody opened the link, I am just reporting it.", "expected_category": "security", "expected_priority": "P3"}
+{"id": "c06", "text": "I left my work laptop on the train this morning.", "asset_tag": "LT-0230", "expected_category": "security", "expected_priority": "P1"}
+{"id": "c07", "text": "The screen on my laptop is cracked.", "asset_tag": "LT-0117", "expected_category": "hardware", "expected_priority": "P3"}
+{"id": "c08", "text": "My laptop won't turn on at all.", "asset_tag": "LT-0042", "expected_category": "hardware", "expected_priority": "P2"}
+{"id": "c09", "text": "The printer by the Leeds post room needs new toner.", "asset_tag": "PRN-0101", "expected_category": "hardware", "expected_priority": "P4"}
+{"id": "c10", "text": "My monitor flickers and keeps going black every few minutes.", "asset_tag": "MON-0451", "expected_category": "hardware", "expected_priority": "P2"}
+{"id": "c11", "text": "Can you install the diagram editor from the approved software catalogue on my machine?", "expected_category": "software", "expected_priority": "P4"}
+{"id": "c12", "text": "The CRM shows a 500 error whenever I open a customer record.", "expected_category": "software", "expected_priority": "P2"}
+{"id": "c13", "text": "The payroll system is down and we have to run month-end payroll today.", "expected_category": "software", "expected_priority": "P1"}
+{"id": "c14", "text": "The expenses application crashes for everyone in finance, about 30 people so far.", "expected_category": "software", "expected_priority": "P1"}
+{"id": "c15", "text": "My VPN keeps dropping when I work from home.", "expected_category": "network", "expected_priority": "P3"}
+{"id": "c16", "text": "Nobody on the third floor has any internet. The entire floor is down.", "expected_category": "network", "expected_priority": "P1"}
+{"id": "c17", "text": "Wi-Fi is really slow on my laptop, other people near me seem fine.", "expected_category": "network", "expected_priority": "P3"}
+{"id": "c18", "text": "Water is dripping from the ceiling onto the power sockets next to the kitchen.", "expected_category": "facilities", "expected_priority": "P1"}
+{"id": "c19", "text": "My desk chair is broken and the height will not adjust.", "expected_category": "facilities", "expected_priority": "P4"}
+{"id": "c20", "text": "The meeting room on level 2 is too cold, the heating seems to be off.", "expected_category": "facilities", "expected_priority": "P4"}

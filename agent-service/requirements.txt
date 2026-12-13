@@ -1,0 +1,9 @@
+# Runtime dependencies, pinned. Checked against learn.microsoft.com/agent-framework on 2026-12-13.
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+azure-identity==1.27.1
+azure-monitor-opentelemetry==1.8.12
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+httpx==0.29.0

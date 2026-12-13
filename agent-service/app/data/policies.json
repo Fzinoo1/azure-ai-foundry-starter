@@ -1,0 +1,104 @@
+{
+  "_note": "Synthetic policies for a fictional organisation. Not real guidance.",
+  "policies": [
+    {
+      "id": "POL-ACC-01",
+      "title": "Access requests for systems, shared drives and groups",
+      "category": "access",
+      "default_priority": "P3",
+      "keywords": ["access", "permission", "shared drive", "folder", "group", "new starter", "onboarding", "add me", "grant"],
+      "action": "Grant access once the line manager's approval is recorded in the ticket.",
+      "text": "Requests for access to systems, shared drives or distribution groups are P3. Access is granted only after the requester's line manager approves in the ticket. Requests for admin rights are P3 and also need security team approval. If the requester cannot start work at all without the access (new starter on their first day), raise to P2."
+    },
+    {
+      "id": "POL-ACC-02",
+      "title": "Account lockout, password reset and MFA problems",
+      "category": "access",
+      "default_priority": "P2",
+      "keywords": ["locked out", "lockout", "password", "reset", "mfa", "authenticator", "sign in", "login", "log in"],
+      "action": "Verify the requester's identity by calling back on the number held in HR records, then reset the password or MFA method.",
+      "text": "A user who cannot sign in at all is P2. Identity must be verified by a call-back to the number held in HR records before any reset. Never reset a password or MFA method based on an email request alone."
+    },
+    {
+      "id": "POL-SEC-01",
+      "title": "Suspected phishing, malware or account compromise",
+      "category": "security",
+      "default_priority": "P1",
+      "keywords": ["phishing", "suspicious", "clicked a link", "clicked", "malware", "virus", "ransomware", "compromised", "hacked", "strange email"],
+      "action": "Disconnect the device from the network, revoke the user's active sessions and escalate to the security on-call engineer.",
+      "text": "Any suspected phishing click, malware or account compromise is P1, regardless of the asset involved. Disconnect the device from the network, revoke active sessions and escalate to the security on-call engineer. A suspicious email that was reported but not opened or clicked is P3: block the sender and delete the message from all mailboxes."
+    },
+    {
+      "id": "POL-SEC-02",
+      "title": "Lost or stolen devices",
+      "category": "security",
+      "default_priority": "P1",
+      "keywords": ["lost", "stolen", "left on the train", "missing laptop", "missing phone", "theft"],
+      "action": "Remote-wipe the device, revoke the user's sessions and record a security incident.",
+      "text": "A lost or stolen laptop or phone is P1. Remote-wipe the device, revoke sessions and record a security incident. A replacement is issued under the hardware policy once the incident is recorded."
+    },
+    {
+      "id": "POL-HW-01",
+      "title": "Hardware faults on laptops, desktops, printers and phones",
+      "category": "hardware",
+      "default_priority": "P3",
+      "keywords": ["broken", "cracked", "screen", "keyboard", "battery", "won't turn on", "will not turn on", "printer", "paper jam", "toner", "charger", "mouse", "monitor", "faulty"],
+      "action": "Repair under warranty if the asset is in warranty; otherwise swap it for a device from the spares pool.",
+      "text": "Hardware faults are P3. Raise the priority by one level (P3 to P2) if the asset's criticality is high. Repair under warranty when the warranty date has not passed; otherwise swap the device from the spares pool. Consumables such as toner are P4."
+    },
+    {
+      "id": "POL-SW-01",
+      "title": "Software installation and licence requests",
+      "category": "software",
+      "default_priority": "P4",
+      "keywords": ["install", "licence", "license", "software", "application", "upgrade", "new version", "plugin"],
+      "action": "Install from the approved software catalogue; anything not in the catalogue needs a security review first.",
+      "text": "Requests to install or license software are P4. Items in the approved catalogue are installed directly. Items not in the catalogue need a security review before installation."
+    },
+    {
+      "id": "POL-SW-02",
+      "title": "Business application errors and outages",
+      "category": "software",
+      "default_priority": "P2",
+      "keywords": ["error", "crash", "crashing", "not loading", "outage", "finance system", "payroll", "crm", "down", "timeout", "500 error"],
+      "action": "Check the service status page, capture the error and assign to the application support team.",
+      "text": "Errors or outages in a business application are P2. If the application supports payroll or month-end finance, or more than 20 users are affected, raise to P1. Capture the exact error and assign to application support."
+    },
+    {
+      "id": "POL-NET-01",
+      "title": "VPN, Wi-Fi and remote connectivity for one user",
+      "category": "network",
+      "default_priority": "P3",
+      "keywords": ["vpn", "wifi", "wi-fi", "remote", "connection", "connect", "internet", "slow network", "dropping"],
+      "action": "Check the user's VPN client version and account status, then run the connectivity checklist.",
+      "text": "Connectivity problems affecting one user are P3. Check the VPN client version and the user's account status, then run the connectivity checklist. Problems affecting a whole site are handled under POL-NET-02."
+    },
+    {
+      "id": "POL-NET-02",
+      "title": "Site-wide network outage",
+      "category": "network",
+      "default_priority": "P1",
+      "keywords": ["whole office", "everyone", "all users", "site down", "network down", "no internet in the office", "switch", "entire floor"],
+      "action": "Page the network on-call engineer and post a status update for the affected site.",
+      "text": "A network outage affecting a whole site or floor is P1. Page the network on-call engineer and post a status update. Check the core switch for the site first."
+    },
+    {
+      "id": "POL-FAC-01",
+      "title": "Desk, room and building comfort requests",
+      "category": "facilities",
+      "default_priority": "P4",
+      "keywords": ["desk", "chair", "heating", "too cold", "too hot", "air conditioning", "light", "lighting", "meeting room", "booking", "parking"],
+      "action": "Log with the facilities team for the next scheduled visit.",
+      "text": "Comfort and furniture requests are P4 and go to the facilities team for the next scheduled visit."
+    },
+    {
+      "id": "POL-FAC-02",
+      "title": "Health and safety hazards",
+      "category": "facilities",
+      "default_priority": "P1",
+      "keywords": ["leak", "water", "flood", "smoke", "fire", "burning smell", "exposed wire", "hazard", "sparking"],
+      "action": "Make the area safe, keep people away and call the facilities emergency line.",
+      "text": "Anything that could injure someone, such as water near electrics, smoke, sparking or exposed wiring, is P1. Make the area safe and call the facilities emergency line before anything else."
+    }
+  ]
+}
