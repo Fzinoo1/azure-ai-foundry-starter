@@ -163,6 +163,18 @@ The deployed Container App in the Azure portal (subscription ID hidden). It runs
 Consumption profile, which Azure now places in a workload-profiles environment. There is no
 dedicated profile, so billing is per use.
 
+**Status:** checked live on 23 December 2026 (health check passed, live eval 20 of 20). The
+service is kept offline between demos. To bring it back:
+
+1. Turn ingress on:
+   `az containerapp ingress enable -g rg-foundry-starter -n agentsvc-app --type external --target-port 8000 --transport auto`
+2. Reactivate the revision:
+   `az containerapp revision activate -g rg-foundry-starter -n agentsvc-app --revision agentsvc-app--0000001`
+
+**Warning:** turning ingress off on its own leaves a copy running, which can cost money. To take the
+service offline, deactivate the revision too:
+`az containerapp revision deactivate -g rg-foundry-starter -n agentsvc-app --revision agentsvc-app--0000001`
+
 ![agentsvc-app overview in the Azure portal](docs/agent-service-container-app.png)
 
 A real response from the live `/triage` endpoint, captured on 13 December 2026 at 13:49 UTC.
